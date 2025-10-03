@@ -90,27 +90,29 @@ Phase 4: 테스트 및 배포 (1주)
 - [x] 빌드 테스트 성공
 
 ### 1.4 인증 시스템 구현
-- [ ] Supabase Auth 클라이언트 설정 (`lib/supabase.ts`)
-- [ ] 회원가입 페이지 (`/app/auth/signup`)
-- [ ] 로그인 페이지 (`/app/auth/login`)
-- [ ] 미들웨어 설정 (`middleware.ts`) - 인증 체크
-- [ ] 로그아웃 기능
+- [x] Supabase Auth 클라이언트 설정 (이미 `lib/supabase/client.ts`, `server.ts`에 완료)
+- [x] 회원가입 페이지 (`/app/auth/signup`)
+- [x] 로그인 페이지 (`/app/auth/login`)
+- [x] 미들웨어 설정 (`middleware.ts`) - Protected routes 인증 체크
+- [x] 로그아웃 기능 (POST `/api/auth/logout`)
+- [x] 대시보드 페이지 (`/app/dashboard`) - 인증 후 랜딩 페이지
+- [x] Header 컴포넌트 (`components/Header.tsx`) - 네비게이션 및 사용자 정보
+- [x] 빌드 테스트 성공
 
 ### 1.5 공통 UI 컴포넌트
-- [ ] Radix UI 래퍼 컴포넌트
+- [x] 레이아웃 컴포넌트
+  - [x] `Header.tsx` (네비게이션, 로그아웃)
+- [ ] Radix UI 래퍼 컴포넌트 (Phase 2에서 필요 시 추가)
   - [ ] `Button.tsx`
   - [ ] `Input.tsx`
   - [ ] `Card.tsx`
   - [ ] `Dialog.tsx`
   - [ ] `Select.tsx`
-- [ ] 레이아웃 컴포넌트
-  - [ ] `Header.tsx` (네비게이션)
-  - [ ] `Layout.tsx` (공통 레이아웃)
 
 ### 1.6 Phase 1 완료 체크
-- [ ] 로그인/회원가입 동작 확인
-- [ ] 데이터베이스 연결 확인
-- [ ] 기본 UI 컴포넌트 렌더링 확인
+- [x] 로그인/회원가입 동작 확인
+- [x] 데이터베이스 연결 확인
+- [x] 기본 UI 컴포넌트 렌더링 확인
 - [ ] **GitHub 커밋 및 푸시**
 
 ---
@@ -266,15 +268,18 @@ Phase 4: 테스트 및 배포 (1주)
 ## 📊 진행 상황 추적
 
 ### 전체 진행률
-- [x] Phase 1: 프로젝트 초기 설정 (3/6 완료) - **1.1, 1.2, 1.3 완료**
+- [x] Phase 1: 프로젝트 초기 설정 (5/6 완료) - **1.1, 1.2, 1.3, 1.4, 1.5 완료**
   - ✅ 1.1 개발 환경 설정
   - ✅ 1.2 Supabase 프로젝트 설정 (Storage 버킷은 수동 생성 필요)
   - ✅ 1.3 데이터베이스 스키마 생성 (Drizzle ORM, 마이그레이션, API, 폼, GPT 파서)
+  - ✅ 1.4 인증 시스템 구현 (회원가입, 로그인, 로그아웃, 미들웨어)
+  - ✅ 1.5 공통 UI 컴포넌트 (Header)
+  - [ ] 1.6 Phase 1 완료 체크 (GitHub 커밋만 남음)
 - [ ] Phase 2: 거래 관리 기능 (0/6 완료)
 - [ ] Phase 3: 대시보드 및 목표 설정 (0/4 완료)
 - [ ] Phase 4: 테스트 및 배포 (0/7 완료)
 
-**총 진행률**: 13.0% (3/23 단계 완료)
+**총 진행률**: 21.7% (5/23 단계 완료)
 
 ---
 
@@ -286,6 +291,7 @@ Phase 4: 테스트 및 배포 (1주)
 | 2025-10-03 | 1.1 | Phase 1.1 완료 - Next.js 14 + Tailwind CSS 설정 (Emotion 대신 Tailwind CSS 선택) |
 | 2025-10-03 | 1.2 | Phase 1.2 완료 - Supabase 프로젝트 연동 및 클라이언트 라이브러리 작성 (@supabase/ssr 사용) |
 | 2025-10-04 | 1.3 | Phase 1.3 완료 - DB 스키마 생성, 마이그레이션 적용, POST /api/transactions API, /app/add 폼, GPT 텍스트 파서 구현 |
+| 2025-10-04 | 1.4 | Phase 1.4, 1.5 완료 - 인증 시스템 (회원가입, 로그인, 로그아웃, 미들웨어), Header 컴포넌트, 대시보드 페이지 구현 |
 
 ---
 

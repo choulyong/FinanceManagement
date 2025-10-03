@@ -34,12 +34,25 @@ export async function middleware(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  // 인증이 필요한 페이지 (나중에 추가될 예정)
-  // if (!user && !request.nextUrl.pathname.startsWith('/auth')) {
-  //   const url = request.nextUrl.clone();
-  //   url.pathname = '/auth/login';
-  //   return NextResponse.redirect(url);
-  // }
+  // Protected routes - 인증이 필요한 페이지
+  const protectedPaths = ['/dashboard', '/add', '/transactions', '/goals'];
+  const isProtectedPath = protectedPaths.some((path) =>
+    request.nextUrl.pathname.startsWith(path)
+  );
+
+  // 인증되지 않은 사용자가 protected route에 접근하면 로그인 페이지로 리다이렉트
+  if (!user && isProtectedPath) {
+    const url = request.nextUrl.clone();
+    url.pathname = '/auth/login';
+    return NextResponse.redirect(url);
+  }
+
+  // 이미 로그인한 사용자가 auth 페이지에 접근하면 대시보드로 리다이렉트
+  if (user && request.nextUrl.pathname.startsWith('/auth')) {
+    const url = request.nextUrl.clone();
+    url.pathname = '/dashboard';
+    return NextResponse.redirect(url);
+  }
 
   return supabaseResponse;
 }
