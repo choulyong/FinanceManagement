@@ -74,14 +74,20 @@ Phase 4: 테스트 및 배포 (1주)
 - [x] 빌드 테스트 성공
 
 ### 1.3 데이터베이스 스키마 생성
-- [ ] Drizzle ORM 설정 (`drizzle.config.ts`)
-- [ ] 스키마 정의 (`drizzle/schema.ts`)
-  - [ ] `categories` 테이블
-  - [ ] `transactions` 테이블
-  - [ ] `monthly_goals` 테이블
-- [ ] 마이그레이션 파일 생성 (`npm run db:generate`)
-- [ ] Supabase에 마이그레이션 적용 (`npm run db:migrate`)
-- [ ] Seed 데이터 삽입 (기본 카테고리)
+- [x] Drizzle ORM 설정 (`drizzle.config.ts`)
+- [x] 스키마 정의 (`drizzle/schema.ts`)
+  - [x] `categories` 테이블
+  - [x] `transactions` 테이블
+  - [x] `monthly_goals` 테이블
+- [x] 마이그레이션 파일 생성 (`npm run db:generate`)
+- [x] Supabase에 마이그레이션 적용 (MCP execute_sql 사용)
+- [x] Seed 데이터 삽입 (기본 카테고리 9개)
+- [x] Drizzle DB 클라이언트 설정 (`lib/supabase/db.ts`)
+- [x] POST /api/transactions API 작성
+- [x] /app/add 페이지 거래 입력 폼 구성
+- [x] GPT 텍스트 파서 유틸리티 작성 (`lib/ai/transactionParser.ts`)
+- [x] OpenAI API 클라이언트 설정 (`lib/ai/openaiClient.ts`)
+- [x] 빌드 테스트 성공
 
 ### 1.4 인증 시스템 구현
 - [ ] Supabase Auth 클라이언트 설정 (`lib/supabase.ts`)
@@ -260,14 +266,15 @@ Phase 4: 테스트 및 배포 (1주)
 ## 📊 진행 상황 추적
 
 ### 전체 진행률
-- [x] Phase 1: 프로젝트 초기 설정 (2/6 완료) - **1.1, 1.2 완료**
+- [x] Phase 1: 프로젝트 초기 설정 (3/6 완료) - **1.1, 1.2, 1.3 완료**
   - ✅ 1.1 개발 환경 설정
   - ✅ 1.2 Supabase 프로젝트 설정 (Storage 버킷은 수동 생성 필요)
+  - ✅ 1.3 데이터베이스 스키마 생성 (Drizzle ORM, 마이그레이션, API, 폼, GPT 파서)
 - [ ] Phase 2: 거래 관리 기능 (0/6 완료)
 - [ ] Phase 3: 대시보드 및 목표 설정 (0/4 완료)
 - [ ] Phase 4: 테스트 및 배포 (0/7 완료)
 
-**총 진행률**: 8.7% (2/23 단계 완료)
+**총 진행률**: 13.0% (3/23 단계 완료)
 
 ---
 
@@ -278,6 +285,7 @@ Phase 4: 테스트 및 배포 (1주)
 | 2025-10-03 | 1.0 | 초기 계획 수립 |
 | 2025-10-03 | 1.1 | Phase 1.1 완료 - Next.js 14 + Tailwind CSS 설정 (Emotion 대신 Tailwind CSS 선택) |
 | 2025-10-03 | 1.2 | Phase 1.2 완료 - Supabase 프로젝트 연동 및 클라이언트 라이브러리 작성 (@supabase/ssr 사용) |
+| 2025-10-04 | 1.3 | Phase 1.3 완료 - DB 스키마 생성, 마이그레이션 적용, POST /api/transactions API, /app/add 폼, GPT 텍스트 파서 구현 |
 
 ---
 

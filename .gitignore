@@ -36,5 +36,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# drizzle
-drizzle/migrations/*.sql
+# helper files and documentation
+HELP_STEP6/
+AGENTS.md
+CURRENT_MEMORY.md
+Codex.md
+.claude/
